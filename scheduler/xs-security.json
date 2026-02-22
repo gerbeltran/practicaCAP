@@ -1,0 +1,22 @@
+{
+  "xsappname": "scheduler",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.JobScheduler",
+      "description": "Permiso para que el Job Scheduler ejecute tareas",
+      "grant-as-authority-to-apps": [
+        "$XSSERVICENAME(jobschedulerinstance)"
+      ]
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "JobSchedulerRole",
+      "description": "Template para el rol de Scheduler",
+      "scope-references": [
+        "$XSAPPNAME.JobScheduler"
+      ]
+    }
+  ]
+}

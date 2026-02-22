@@ -1,0 +1,4 @@
+ID;BusinessPartner;AddressID;Person;OrdinalNumber;EmailAddress;createdAt;createdBy
+7e2f1b40-1e1e-4b1e-9b1e-1e1e1e1e1e1e;1000001;90001;100;001;contacto@empresa.com;2023-10-01T10:00:00Z;Práctica_User
+8f3f2b50-2f2f-5c2f-0c2f-2f2f2f2f2f2f;1000002;90002;101;001;soporte@test.es;2023-10-01T11:00:00Z;Práctica_User
+9a4d3c60-3d3d-6d3d-1d3d-3d3d3d3d3d3d;1000003;90003;102;001;info@servicios.cl;2023-10-01T12:00:00Z;Admin

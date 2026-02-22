@@ -1,0 +1,7 @@
+{
+  "xsappname":"apiBP", 
+  "tenant-mode":"dedicated", 
+  "scopes": [],
+  "attributes": [],
+  "role-templates": []
+}

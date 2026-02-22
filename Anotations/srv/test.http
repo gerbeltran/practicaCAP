@@ -1,0 +1,71 @@
+
+### Crear autor válido
+POST http://localhost:4004/odata/v4/catalog/autores
+Content-Type: application/json
+
+{
+  "ID": 6,
+  "fullname": "Juan Pérez",
+  "age": 25
+}
+
+### Crear autor inválido (age fuera de rango)
+POST http://localhost:4004/odata/v4/catalog/autores
+Content-Type: application/json
+
+{
+  "ID": 7,
+  "fullname": "Mara Gomez",
+  "age": 120
+}
+
+### Obtener autores
+GET http://localhost:4004/odata/v4/catalog/autores
+
+### Obtener autores con libros
+GET http://localhost:4004/odata/v4/catalog/autores?$expand=Books
+
+### Libros con autor expandido
+GET http://localhost:4004/odata/v4/catalog/Libros?$expand=author
+
+
+####### LIBROS ###################
+### 0) Ver metadata (útil para confirmar nombres de propiedades)
+GET http://localhost:4004/odata/v4/catalog/$metadata
+
+### 1) Crear un autor válido (ID=1)
+POST http://localhost:4004/odata/v4/catalog/autores
+Content-Type: application/json
+
+{
+  "ID": 1,
+  "fullname": "Autor OK",
+  "age": 45
+}
+
+### 2) Crear un libro válido referenciando ese autor
+# (OJO: el nombre del campo FK puede ser author_ID o authorID según tu modelo/proyección)
+POST http://localhost:4004/odata/v4/catalog/Libros
+Content-Type: application/json
+
+{
+  "ID": 11,
+  "title": "Libro OK",
+  "stock": 5,
+  "author_ID": 1
+}
+
+### 3) Crear un libro inválido: autor NO existe (debería fallar por @assert.target)
+POST http://localhost:4004/odata/v4/catalog/Libros
+Content-Type: application/json
+
+{
+  "ID": 11,
+  "title": "Otro Libro con autor inexistente",
+  "stock": 2,
+  "author_ID": 77
+}
+
+
+### Ver el libro recién creado (¿es draft?)
+GET http://localhost:4004/odata/v4/Catalog/Libros?$filter=ID eq 11

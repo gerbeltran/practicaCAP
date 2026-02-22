@@ -1,0 +1,33 @@
+{
+  "name": "seguridad",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^8",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^1"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "auth": {
+        "strategy": "mock",
+        "users": {
+          "german": {
+            "password": "123",
+            "roles": ["admin"]
+          },
+          "pepe": {
+            "password": "123",
+            "roles": ["user"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+POST http://localhost:4004/scheduler/triggerBackgroundProcess
+Content-Type: application/json
+
+{
+    "taskName": "Mi_Job_Sandbox_Exitoso"
+}

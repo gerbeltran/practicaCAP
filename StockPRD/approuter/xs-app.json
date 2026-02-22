@@ -1,0 +1,13 @@
+{
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/odata/(.*)$",
+      "target": "/odata/$1",
+      "destination": "srv-api",
+      "authenticationType": "xsuaa",
+      "scope": ["$XSAPPNAME.admin"],
+      "csrfProtection": false
+    }
+  ]
+}

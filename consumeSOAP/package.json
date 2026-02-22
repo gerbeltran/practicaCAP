@@ -1,0 +1,29 @@
+{
+  "name": "consumeSOAP",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.4.0",
+    "@sap/cds": "^9",
+    "express": "^4",
+    "soap": "^1.6.4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "UserRead": {
+        "kind": "SOAP",
+        "credentials": {
+          "destination": "S4HC",
+          "path": "/sap/bc/srt/scs_ext/sap/querybusinessuserin"
+        }
+      }
+    }
+  }
+}

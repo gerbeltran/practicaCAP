@@ -1,0 +1,22 @@
+### 1. Creamos el "cascarón" del archivo
+# @name crearRegistro
+POST http://localhost:4004/odata/v4/media/Files
+Content-Type: application/json
+
+{
+    "fileName": "test-image.jpg",
+    "mediaType": "image/jpeg"
+}
+
+### 2. "Inyectamos" los bytes del JPG en el campo 'content'
+PUT http://localhost:4004/odata/v4/media/Files(f9d0fea2-0d28-4df8-9c67-71e492c0b5b4)/content
+Content-Type: image/jpeg
+
+< ./test-image.jpg
+
+GET http://localhost:4004/odata/v4/media/Files
+
+### Obtener el contenido del archivo
+GET http://localhost:4004/odata/v4/media/Files(f9d0fea2-0d28-4df8-9c67-71e492c0b5b4)/content
+
+####################

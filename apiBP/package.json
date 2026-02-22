@@ -1,0 +1,42 @@
+{
+  "name": "apiBP",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4.4.0",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^9",
+    "@sap/xsenv": "^6.1.0",
+    "@sap/xssec": "^4.12.2",
+    "express": "^4",
+    "passport": "^0.7.0"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9.7.1"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "ZAPI_BUSINESS_PARTNER": {
+        "kind": "odata-v2",
+        "model": "srv/external/ZAPI_BUSINESS_PARTNER",
+        "[production]": {
+          "credentials": {
+            "destination": "RZA_BASIC_370",
+            "path": "/sap/opu/odata/sap/API_BUSINESS_PARTNER"
+          }
+        },
+        "uaa": {
+          "kind": "xsuaa"
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      }
+    }
+  }
+}
